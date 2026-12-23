@@ -49,7 +49,7 @@ ctx.beginPath();ctx.ellipse(xx,yy,Math.max(.38,z*.62),z*(ash?1.55:k===1?3.6:2.1)
 ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
 }}
 
-let k=0,compare=true,names=["Quiet drift","Crosswind","Ash veil","Spark bursts","Left updraft","Right swirl"],canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),draw,button=document.querySelector('button'),a=document.querySelector('audio'),note=document.querySelector('output'),timer,startX;
+let k=1,compare=false,names=["Quiet drift","Crosswind","Ash veil","Spark bursts","Left updraft","Right swirl"],canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),draw,button=document.querySelector('button'),a=document.querySelector('audio'),note=document.querySelector('output'),timer,startX;
 function resize(){let d=Math.min(devicePixelRatio,1440/Math.max(innerWidth,innerHeight));canvas.width=innerWidth*d;canvas.height=innerHeight*d;draw=scene(ctx,canvas.width,canvas.height,k)}
 function change(i){k=(i+6)%6;resize();document.title='Blight Studios · '+names[k];note.textContent='0'+(k+1)+' / '+names[k];note.style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>note.style.opacity=0,2100)}
 if(compare){change(k);onkeydown=e=>{if(e.key==='ArrowRight')change(k+1);if(e.key==='ArrowLeft')change(k-1);if(/^[1-6]$/.test(e.key))change(+e.key-1)};ontouchstart=e=>startX=e.touches[0].clientX;ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>40)change(k-Math.sign(dx))}}else{note.hidden=true;resize()}
